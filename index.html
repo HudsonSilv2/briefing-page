@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Briefing e valores | Design de identidade visual</title>
+  <meta name="description" content="Veja os valores de referência, responda o briefing e envie pelo WhatsApp. O orçamento final é fechado depois da conversa.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23243F8B'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23F49F1F'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#briefing">Ir para o briefing</a>
+
+  <header class="bar">
+    <a class="brand" href="#top" id="brand">Design</a>
+    <nav aria-label="Seções">
+      <a href="#valores">Valores</a>
+      <a href="#briefing">Briefing</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="panel panel--blue hero">
+      <h1>Briefing e valores</h1>
+      <p class="lead">Veja os valores de referência, responda o briefing e envie pelo WhatsApp. O orçamento final é fechado depois da nossa conversa.</p>
+      <div class="chips">
+        <span class="chip">Prazo mínimo de 7 dias</span>
+        <span class="chip">50% para começar, 50% na aprovação</span>
+      </div>
+      <div class="cta">
+        <a class="btn btn--accent" href="#briefing">Responder o briefing</a>
+        <a class="btn btn--ghost" href="#valores">Ver valores</a>
+      </div>
+    </section>
+
+    <section class="panel panel--light" id="valores" aria-labelledby="h-valores">
+      <h2 id="h-valores">Valores de referência</h2>
+      <p class="sub">Preços de referência (rascunho). O valor final depende do que você precisa.</p>
+
+      <h3>Pacotes de identidade visual</h3>
+      <ul class="pkgs" id="pkgs"></ul>
+
+      <div class="two">
+        <div>
+          <h3>Materiais avulsos</h3>
+          <ul class="prices" id="extras"></ul>
+        </div>
+        <div>
+          <h3>Redes sociais</h3>
+          <ul class="prices" id="social"></ul>
+        </div>
+      </div>
+
+      <h3>Regras</h3>
+      <ul class="rules" id="rules"></ul>
+    </section>
+
+    <section class="panel panel--light panel--form" id="briefing" aria-labelledby="h-briefing">
+      <h2 id="h-briefing">Briefing</h2>
+      <p class="sub">Marque as opções e responda de forma curta. Se não souber ou não tiver preferência, deixe em branco. A gente decide junto, sem pressa.</p>
+
+      <form id="form" class="layout" novalidate>
+        <div class="fields">
+          <fieldset class="card">
+            <legend>Sobre você</legend>
+            <label class="f"><span>Seu nome</span><input name="nome" required autocomplete="name"></label>
+            <label class="f"><span>Nome da empresa ou marca (grafia exata)</span><input name="marca" required></label>
+            <label class="f"><span>Ramo de atuação</span><input name="ramo"></label>
+            <label class="f"><span>Cidade (atende online?)</span><input name="cidade" autocomplete="address-level2"></label>
+            <label class="f"><span>WhatsApp ou e-mail</span><input name="contato" required autocomplete="off"></label>
+            <label class="f"><span>Instagram ou site</span><input name="redes"></label>
+          </fieldset>
+
+          <fieldset class="card">
+            <legend>Sobre o negócio</legend>
+            <label class="f"><span>O que você vende ou oferece</span><textarea name="oferta" rows="3"></textarea></label>
+            <div class="f">
+              <span id="aud-l">Público principal</span>
+              <div class="opts" id="audiences" role="group" aria-labelledby="aud-l"></div>
+            </div>
+            <label class="f"><span>Seu diferencial: como você quer ser lembrado(a)</span><textarea name="diferencial" rows="3"></textarea></label>
+          </fieldset>
+
+          <fieldset class="card">
+            <legend>O que você quer contratar?</legend>
+            <div class="opts opts--col" id="choose" role="radiogroup" aria-label="Pacote"></div>
+            <p class="err" id="err-pkg" hidden>Escolha uma opção para continuar.</p>
+          </fieldset>
+
+          <fieldset class="card">
+            <legend>Materiais adicionais</legend>
+            <div class="opts" id="addons" role="group" aria-label="Materiais adicionais"></div>
+            <label class="f"><span>Detalhes e quantidades dos itens marcados</span><textarea name="detalhes" rows="3" placeholder="Ex.: 10 artes para Instagram, cardápio de 3 páginas"></textarea></label>
+          </fieldset>
+        </div>
+
+        <aside class="summary" aria-live="polite">
+          <h3>Resumo</h3>
+          <dl>
+            <div><dt>Pacote</dt><dd id="s-pkg">Nenhum</dd></div>
+            <div><dt>Adicionais</dt><dd id="s-add">Nenhum</dd></div>
+          </dl>
+          <p class="total-l">Estimativa de referência</p>
+          <p class="total" id="s-total">R$ 0</p>
+          <p class="note" id="s-note">Considera 1 unidade de cada item marcado. O orçamento final é fechado depois do briefing.</p>
+          <button class="btn btn--accent btn--block" type="submit">Enviar pelo WhatsApp</button>
+          <button class="btn btn--soft btn--block" type="button" id="copy">Copiar resumo</button>
+          <p class="note">Nada é salvo neste site. O resumo só vai para o WhatsApp quando você enviar.</p>
+        </aside>
+      </form>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span id="foot-brand">Design</span>
+    <span>Valores de referência. Rascunho V2.</span>
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
