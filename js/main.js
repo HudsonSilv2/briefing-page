@@ -139,6 +139,40 @@
     toast("WhatsApp aberto com o resumo.");
   });
 
+  function markdown() {
+    var s = state();
+    var L = ["# " + C.messageTitle + (val("marca") ? ": " + val("marca") : ""), ""];
+    function row(k, v) { if (v) L.push("- **" + k + ":** " + v.replace(/\n+/g, " ")); }
+    L.push("## Sobre você");
+    row("Nome", val("nome")); row("Marca", val("marca")); row("Ramo", val("ramo"));
+    row("Cidade", val("cidade")); row("Contato", val("contato")); row("Instagram ou site", val("redes"));
+    L.push("", "## Sobre o negócio");
+    row("O que oferece", val("oferta")); row("Público", s.pub.join(", ")); row("Diferencial", val("diferencial"));
+    L.push("", "## Contratação");
+    row("Pacote", s.pkg ? s.pkg.label + (s.pkg.price ? " (" + money(s.pkg.price) + ")" : "") : "");
+    row("Adicionais", s.extras.map(function (x) { return x.label; }).join(", "));
+    row("Detalhes e quantidades", val("detalhes"));
+    L.push("", "## Estimativa de referência", "",
+      (s.hasFrom ? "A partir de " : "") + money(s.total) + ". Considera 1 unidade de cada item. O orçamento final é fechado depois do briefing.",
+      "", "_Gerado em " + new Date().toLocaleDateString("pt-BR") + "._", "");
+    return L.join("\n");
+  }
+
+  $("#save").addEventListener("click", function () {
+    if (!valid()) { toast("Falta preencher os campos marcados."); return; }
+    var slug = (val("marca") || "briefing").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "briefing";
+    var blob = new Blob([markdown()], { type: "text/markdown;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "briefing-" + slug + ".md";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    toast("Arquivo .md salvo.");
+  });
+
   $("#copy").addEventListener("click", function () {
     var text = message();
     function done() { toast("Resumo copiado."); }

@@ -5,7 +5,7 @@ window.CONFIG = {
 
   // WhatsApp que recebe o briefing: só números, com país e DDD. Ex.: "5584999999999".
   // Se ficar vazio, o WhatsApp abre e o cliente escolhe o contato.
-  whatsapp: "",
+  whatsapp: "558491513937",
 
   // Texto de abertura da mensagem enviada ao WhatsApp.
   messageTitle: "Briefing de identidade visual",

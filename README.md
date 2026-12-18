@@ -28,6 +28,10 @@ python3 -m http.server 8000
 
 Soma o pacote escolhido com 1 unidade de cada adicional marcado. Itens "a partir de" mostram o aviso. As quantidades reais vão no campo de detalhes e o orçamento final é fechado depois do briefing.
 
+## Salvar em .md
+
+O botão "Salvar em .md" baixa o briefing preenchido como `briefing-<marca>.md`, com seções e a estimativa. Funciona no navegador, sem servidor.
+
 ## Privacidade
 
 Nada é salvo ou enviado para servidor. O resumo só sai quando o cliente toca em "Enviar pelo WhatsApp".
