@@ -6,7 +6,7 @@ Página única (HTML, CSS e JS puro, sem build) com a tabela de valores de refer
 
 ```
 index.html      página
-css/style.css   visual (paleta 60-30-10: azul, branco, laranja)
+css/style.css   visual (vinho #81021F, titânio #1E1A2D e dourado #E3BD8D)
 js/config.js    nome da marca e número de WhatsApp
 js/data.js      preços, pacotes, regras e itens do briefing
 js/main.js      renderização, estimativa, validação e envio
