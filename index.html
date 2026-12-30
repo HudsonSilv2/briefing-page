@@ -65,39 +65,7 @@
       <p class="sub">Marque as opções e responda de forma curta. Se não souber ou não tiver preferência, deixe em branco. A gente decide junto, sem pressa.</p>
 
       <form id="form" class="layout" novalidate>
-        <div class="fields">
-          <fieldset class="card">
-            <legend>Sobre você</legend>
-            <label class="f"><span>Seu nome</span><input name="nome" required autocomplete="name"></label>
-            <label class="f"><span>Nome da empresa ou marca (grafia exata)</span><input name="marca" required></label>
-            <label class="f"><span>Ramo de atuação</span><input name="ramo"></label>
-            <label class="f"><span>Cidade (atende online?)</span><input name="cidade" autocomplete="address-level2"></label>
-            <label class="f"><span>WhatsApp ou e-mail</span><input name="contato" required autocomplete="off"></label>
-            <label class="f"><span>Instagram ou site</span><input name="redes"></label>
-          </fieldset>
-
-          <fieldset class="card">
-            <legend>Sobre o negócio</legend>
-            <label class="f"><span>O que você vende ou oferece</span><textarea name="oferta" rows="3"></textarea></label>
-            <div class="f">
-              <span id="aud-l">Público principal</span>
-              <div class="opts" id="audiences" role="group" aria-labelledby="aud-l"></div>
-            </div>
-            <label class="f"><span>Seu diferencial: como você quer ser lembrado(a)</span><textarea name="diferencial" rows="3"></textarea></label>
-          </fieldset>
-
-          <fieldset class="card">
-            <legend>O que você quer contratar?</legend>
-            <div class="opts opts--col" id="choose" role="radiogroup" aria-label="Pacote"></div>
-            <p class="err" id="err-pkg" hidden>Escolha uma opção para continuar.</p>
-          </fieldset>
-
-          <fieldset class="card">
-            <legend>Materiais adicionais</legend>
-            <div class="opts" id="addons" role="group" aria-label="Materiais adicionais"></div>
-            <label class="f"><span>Detalhes e quantidades dos itens marcados</span><textarea name="detalhes" rows="3" placeholder="Ex.: 10 artes para Instagram, cardápio de 3 páginas"></textarea></label>
-          </fieldset>
-        </div>
+        <div class="fields" id="fields"></div>
 
         <aside class="summary" aria-live="polite">
           <h3>Resumo</h3>

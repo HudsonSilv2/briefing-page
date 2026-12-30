@@ -132,12 +132,12 @@ legend { float: left; width: 100%; font-weight: 800; font-size: 1.05rem; margin-
 legend + * { clear: both; }
 .f { display: grid; gap: .35rem; }
 .f > span { font-weight: 600; font-size: .92rem; }
-input[type="text"], input:not([type]), textarea {
+.f input:not([type="checkbox"]):not([type="radio"]), textarea {
   width: 100%; background: #fff; border: 1.5px solid var(--line); border-radius: 14px;
   padding: .75rem .9rem; min-height: 3rem;
 }
 textarea { resize: vertical; }
-input:not([type]):focus, textarea:focus { border-color: var(--primary-600); outline: 3px solid rgba(129, 2, 31, .25); outline-offset: 0; }
+.f input:focus, textarea:focus { border-color: var(--primary-600); outline: 3px solid rgba(129, 2, 31, .25); outline-offset: 0; }
 .f.bad input { border-color: var(--err); }
 .f.bad > span::after { content: " (obrigatório)"; color: var(--err); font-weight: 700; }
 .err { color: var(--err); font-weight: 700; font-size: .92rem; }
@@ -159,6 +159,15 @@ input:not([type]):focus, textarea:focus { border-color: var(--primary-600); outl
 .opt--row b { position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); font-weight: 800; pointer-events: none; }
 .opt--row input:checked + span + b { color: #fff; }
 .opt--row > span { padding-right: 6rem; }
+
+.step { display: flex; align-items: center; gap: .75rem; margin: 1.25rem 0 0; font-size: 1.15rem; }
+.step:first-child { margin-top: 0; }
+.step b {
+  display: grid; place-items: center; flex: none; width: 2rem; height: 2rem; border-radius: 50%;
+  background: var(--primary-500); color: #fff; font-size: .95rem;
+}
+.thanks { background: var(--gold-pastel); border-radius: var(--radius-card); padding: 1.1rem 1.4rem; font-weight: 600; font-size: .95rem; }
+.f > input[type="date"], input[type="date"] { max-width: 16rem; }
 
 /* Resumo */
 .summary {
